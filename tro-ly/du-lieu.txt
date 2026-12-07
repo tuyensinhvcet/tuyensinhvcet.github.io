@@ -13,7 +13,7 @@ Thông tin trên trang lấy theo thông báo tuyển sinh và thông báo thu h
 - Cơ sở 1: Số 55B đường Hùng Vương, phường Vĩnh Yên, tỉnh Phú Thọ
 - Cơ sở 2: Khu hành chính 15, phường Vĩnh Phúc, tỉnh Phú Thọ
 - Website chính thức của trường: https://vp-cet.edu.vn/
-- Ký túc xá: phí 100.000đ/tháng. Các chi tiết khác (điện nước, còn chỗ, đăng ký phòng) chưa có trong dữ liệu: mời hỏi Thầy Bình 0989 465 017.
+- Ký túc xá: phí 100.000đ/tháng, chưa bao gồm tiền điện, nước (tính riêng theo mức sử dụng). Mức điện nước cụ thể, chỗ còn trống, cách đăng ký phòng chưa có trong dữ liệu: mời hỏi Thầy Bình 0989 465 017.
 
 ## Ngành đào tạo (32 ngành)
 
