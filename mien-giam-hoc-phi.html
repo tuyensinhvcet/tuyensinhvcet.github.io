@@ -161,5 +161,126 @@ theo("l-done","dang-ky-thanh-cong","Gửi đăng ký tư vấn thành công");th
 theo("r-done","dang-ky-thanh-cong","Gửi đăng ký tư vấn thành công");theo("nhs-done","nop-ho-so-thanh-cong","Gửi hồ sơ online thành công");
 var q=document.getElementById("quiz");if(q)new MutationObserver(function(){if(!da.q&&q.querySelector(".qres")){da.q=1;ev("trac-nghiem-xong","Làm xong trắc nghiệm")}}).observe(q,{childList:true,subtree:true})})();</script><!--dem-luot-->
 <script>(function(){var F=document.querySelectorAll(".fabs,.fab-call,.bubble");if(!F.length)return;var Z=[].slice.call(document.querySelectorAll("#rf,#nhs-form,#lead,.lead-sec form,.tn-ov,.pick"));function u(){var y=scrollY,h=innerHeight,an=y<240;if(!an){var a=document.activeElement;if(a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName))an=true}if(!an)for(var i=0;i<Z.length;i++){var r=Z[i].getBoundingClientRect();if(r.top<h*.85&&r.bottom>h*.25&&r.height){an=true;break}}F.forEach(function(f){f.classList.toggle("fab-an",an)})}addEventListener("scroll",u,{passive:true});addEventListener("resize",u);document.addEventListener("focusin",u);document.addEventListener("focusout",function(){setTimeout(u,50)});u()})();</script>
+<!-- Trợ lý tuyển sinh (chatbox AI) – Bản 59, Thầy duyệt 08/12/2026 -->
+<style>
+#tl-fab{position:fixed;z-index:60;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(84px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:11px 16px 11px 12px;background:#274081;color:#fff;font:800 .95rem/1.2 "Be Vietnam Pro",system-ui,sans-serif;box-shadow:0 10px 24px rgba(13,24,56,.35);cursor:pointer}
+#tl-fab.an{opacity:0;pointer-events:none;transform:translateY(8px)}#tl-fab{transition:opacity .2s,transform .2s}
+#tl-fab i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#ffb000;color:#121a33;font-style:normal;font-size:.8rem}
+@media(min-width:900px){#tl-fab{left:auto;right:calc(20px + env(safe-area-inset-right,0px));bottom:calc(90px + env(safe-area-inset-bottom,0px))}}
+#tl{position:fixed;z-index:70;inset:0;display:flex;flex-direction:column;background:#fff;color:#121a33;font:15px/1.5 "Be Vietnam Pro",system-ui,sans-serif;padding-top:env(safe-area-inset-top,0px)}
+#tl[hidden]{display:none}
+@media(min-width:900px){#tl{inset:auto;right:20px;bottom:20px;width:400px;height:min(640px,calc(100vh - 40px));border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(13,24,56,.35)}}
+#tl .ch{display:flex;align-items:center;gap:10px;padding:12px 12px 12px 14px;background:#274081;color:#fff}
+#tl .av{width:38px;height:38px;flex:none;border-radius:50%;background:#fff;color:#274081;display:grid;place-items:center;font-weight:800;font-size:.66rem}
+#tl .t{flex:1;min-width:0}#tl .t b{display:block;font-size:.95rem}#tl .t small{display:block;color:#cdd8f5;font-size:.72rem;line-height:1.3}
+#tl .ch button{background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:10px;padding:8px 10px;font:700 .78rem/1 inherit;cursor:pointer}
+#tl .msgs{flex:1;overflow-y:auto;padding:14px 12px 6px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain;background:#fff}
+#tl .m{max-width:88%;padding:10px 12px;border-radius:16px;font-size:.93rem;overflow-wrap:anywhere}
+#tl .m.b{align-self:flex-start;background:#f1f4fa;border-top-left-radius:6px}
+#tl .m.u{align-self:flex-end;background:#274081;color:#fff;border-top-right-radius:6px}
+#tl .m p{margin:0 0 6px}#tl .m p:last-child{margin:0}#tl .m ul{margin:4px 0 6px;padding-left:18px}#tl .m li{margin:2px 0}
+#tl .m.think{color:#5b6682;font-style:italic}
+#tl .dots i{display:inline-block;width:6px;height:6px;margin-right:3px;border-radius:50%;background:#5b6682;animation:tlbl 1.2s infinite}
+#tl .dots i:nth-child(2){animation-delay:.2s}#tl .dots i:nth-child(3){animation-delay:.4s}
+@keyframes tlbl{0%,80%,100%{opacity:.25}40%{opacity:1}}
+#tl .acts{align-self:flex-start;display:flex;flex-wrap:wrap;gap:6px;max-width:96%}
+#tl .acts a,#tl .acts button{display:inline-flex;align-items:center;border-radius:999px;padding:8px 12px;font:700 .83rem/1.25 inherit;text-decoration:none;cursor:pointer}
+#tl .acts a{background:#274081;color:#fff}
+#tl .acts button{background:#fff;color:#274081;border:1.5px solid #dbe2ef}
+#tl .lead{align-self:stretch;border:2px solid #ffb000;background:#fff8e6;border-radius:16px;padding:12px;display:grid;gap:8px}
+#tl .lead b{font-size:.92rem}
+#tl .lead input,#tl .lead select{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:9px 10px;border:1.5px solid #dbe2ef;border-radius:10px;background:#fff;color:#121a33}
+#tl .lead .go{background:#ffb000;color:#121a33;border:0;border-radius:999px;padding:11px;font:800 .95rem/1 inherit;cursor:pointer}
+#tl .lead .err{color:#b42318;font-size:.84rem;margin:0}#tl .lead .ok{color:#0a7a3d;font-weight:700;margin:0}
+#tl .lead small{color:#5b6682;font-size:.74rem;line-height:1.35}
+#tl .foot{border-top:1px solid #dbe2ef;padding:8px 10px calc(10px + env(safe-area-inset-bottom,0px));display:grid;gap:6px;background:#fff}
+#tl form.box{display:flex;gap:8px;align-items:flex-end}
+#tl textarea{flex:1;min-width:0;resize:none;font:inherit;font-size:16px;line-height:1.4;max-height:96px;padding:10px 12px;border-radius:14px;border:1.5px solid #dbe2ef;background:#f3f6fc;color:#121a33}
+#tl .send{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:#274081;color:#fff;font-size:1.05rem;font-weight:800;cursor:pointer}
+#tl .send.stop{background:#b42318}
+#tl .hot{display:flex;justify-content:space-between;gap:8px;font-size:.74rem;color:#5b6682}
+#tl .hot a{font-weight:700;color:#274081;text-decoration:none}
+html.tl-open,html.tl-open body{overflow:hidden}
+@media(min-width:900px){html.tl-open,html.tl-open body{overflow:auto}}
+@media(prefers-reduced-motion:reduce){#tl .dots i{animation:none}}
+</style>
+<button type="button" id="tl-fab" aria-controls="tl"><i aria-hidden="true">AI</i>Hỏi trợ lý tuyển sinh</button>
+<section id="tl" hidden role="dialog" aria-label="Trợ lý tuyển sinh VCET">
+  <div class="ch"><span class="av" aria-hidden="true">VCET</span>
+    <div class="t"><b>Trợ lý tuyển sinh VCET</b><small>Trợ lý AI · theo thông tin của trường · có thể nhầm</small></div>
+    <button type="button" id="tl-sdt">Để lại SĐT</button><button type="button" id="tl-x" aria-label="Đóng">✕</button></div>
+  <div class="msgs" id="tl-msgs" aria-live="polite"></div>
+  <div class="foot">
+    <form class="box" id="tl-form"><label for="tl-q" hidden>Câu hỏi</label><textarea id="tl-q" rows="1" maxlength="500" placeholder="Nhập câu hỏi của em…"></textarea><button class="send" id="tl-send" type="submit" aria-label="Gửi">➤</button></form>
+    <div class="hot"><span>Gặp Thầy Bình: <a href="tel:0989465017">0989 465 017</a></span><a href="https://zalo.me/0989465017" target="_blank" rel="noopener">Nhắn Zalo →</a></div>
+  </div>
+</section>
+<script>
+(function(){"use strict";
+var U="https://script.google.com/macros/s/AKfycbzNSQJMOURAFVrGaNKgF0lqLLHR6SoTt3_0mY6zGAkjFrUcqTPgSRrxsYcU5XJZdKblrQ/exec";
+var $=function(s){return document.querySelector(s)};
+var box=$("#tl"),fab=$("#tl-fab"),msgs=$("#tl-msgs"),q=$("#tl-q"),send=$("#tl-send");
+var turns=[],busy=false,ctl=null,leadShown=false,started=false,nq=0;
+var ID=(function(){try{var v=localStorage.getItem("vcet-tl-id");if(!v){v=Math.random().toString(36).slice(2,12);localStorage.setItem("vcet-tl-id",v)}return v}catch(e){return "x"+Math.random().toString(36).slice(2,8)}})();
+function ev(p,t){try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:p,title:t,event:true})}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function okUrl(u){return /^https:\/\/(tuyensinhvcet\.vn\/|zalo\.me\/)/.test(u)}
+function inl(t){return esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/https:\/\/(?:tuyensinhvcet\.vn|zalo\.me)[^\s<)]*/g,function(u){u=u.replace(/[.,;:]+$/,"");return '<a href="'+u+'">'+u.replace("https://","")+"</a>"})}
+function md(t){var h="",ul=false;t.trim().split(/\n+/).forEach(function(r){var l=r.trim();if(!l)return;var li=/^[-•*]\s+/.test(l);if(li&&!ul){h+="<ul>";ul=true}if(!li&&ul){h+="</ul>";ul=false}h+=li?"<li>"+inl(l.replace(/^[-•*]\s+/,""))+"</li>":"<p>"+inl(l)+"</p>"});if(ul)h+="</ul>";return h}
+function split(raw){var i=raw.indexOf("@@"),body=i<0?raw:raw.slice(0,i),meta=null;if(i>=0){var j=raw.slice(i+2),a=j.indexOf("{"),b=j.lastIndexOf("}");if(a>=0&&b>a){try{meta=JSON.parse(j.slice(a,b+1))}catch(e){}}}return{body:body,meta:meta}}
+function scroll(){msgs.scrollTop=msgs.scrollHeight}
+function add(c,h){var d=document.createElement("div");d.className="m "+c;d.innerHTML=h;msgs.appendChild(d);scroll();return d}
+function acts(meta,chips){var w=document.createElement("div");w.className="acts";
+  ((meta&&meta.links)||[]).slice(0,2).forEach(function(l){var u=String(l&&l.u||"");if(!okUrl(u))return;var a=document.createElement("a");a.href=u;a.textContent=String(l.t||"Xem trang")+" →";a.addEventListener("click",function(){ev("chatbox-link","Chatbox: bấm link "+u.replace("https://tuyensinhvcet.vn/",""))});w.appendChild(a)});
+  (chips||((meta&&meta.chips)||[]).slice(0,3)).slice(0,4).forEach(function(c){var b=document.createElement("button");b.type="button";b.textContent=String(c).slice(0,60);b.onclick=function(){ask(String(c))};w.appendChild(b)});
+  if(w.childNodes.length){msgs.appendChild(w);scroll()}}
+function who(){var t=turns.filter(function(x){return x.role==="user"}).map(function(x){return x.content}).join(" ").toLowerCase();
+  if(/phụ huynh|con tôi|con em tôi|con mình/.test(t))return "Phụ huynh";if(/lớp 9|thcs/.test(t))return "Tốt nghiệp THCS (lớp 9)";if(/lớp 12|thpt/.test(t))return "Tốt nghiệp THPT (lớp 12)";if(/trung cấp/.test(t)&&/bằng/.test(t))return "Đã có bằng trung cấp";return ""}
+function lead(){if(leadShown){var f0=msgs.querySelector(".lead");if(f0){f0.scrollIntoView({block:"center"});var i0=f0.querySelector("input");if(i0)i0.focus()}return}leadShown=true;
+  var f=document.createElement("form");f.className="lead";f.noValidate=true;var w=who();
+  f.innerHTML='<b>Để lại số điện thoại, Thầy Bình gọi lại tư vấn miễn phí</b><label for="tl-n" hidden>Họ và tên</label><input id="tl-n" autocomplete="name" placeholder="Họ và tên"><label for="tl-p" hidden>Số điện thoại</label><input id="tl-p" type="tel" inputmode="numeric" autocomplete="tel" placeholder="Số điện thoại / Zalo"><label for="tl-w" hidden>Em là</label><select id="tl-w"><option value="">Em là…</option><option>Tốt nghiệp THCS (lớp 9)</option><option>Tốt nghiệp THPT (lớp 12)</option><option>Đã có bằng trung cấp</option><option>Phụ huynh</option><option>Người đi làm</option></select><input class="hp" id="tl-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><p class="err" hidden></p><button class="go" type="submit">Gửi số điện thoại</button><small>Khi gửi, em đồng ý để Trường Cao đẳng Kỹ thuật - Công nghệ Vĩnh Phúc liên hệ tư vấn tuyển sinh. Thông tin chỉ dùng để tư vấn, được bảo vệ theo Luật Bảo vệ dữ liệu cá nhân.</small>';
+  if(w)f.querySelector("#tl-w").value=w;
+  f.addEventListener("submit",function(e){e.preventDefault();var n=f.querySelector("#tl-n").value.trim(),p=f.querySelector("#tl-p").value.replace(/\D/g,""),er=f.querySelector(".err"),bt=f.querySelector(".go");
+    if(!n){er.textContent="Em nhập họ và tên.";er.hidden=false;return}
+    if(!/^0\d{9}$/.test(p)){er.textContent="Số điện thoại chưa đúng (10 số, bắt đầu bằng 0).";er.hidden=false;return}
+    er.hidden=true;bt.disabled=true;bt.textContent="Đang gửi…";
+    var nguon="";try{nguon=localStorage.getItem("vcet-nguon")||""}catch(x){}
+    fetch(U,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({name:n,phone:p,who:f.querySelector("#tl-w").value||"Chưa rõ, cần tư vấn",major:"",cs:"",place:"",form:"Chatbox trợ lý"+(nguon?" · "+nguon:"")+" · "+location.pathname,note:"Đăng ký từ chatbox ("+nq+" câu hỏi)",page:location.href,hp:f.querySelector("#tl-hp").value})})
+    .then(function(){var ok=document.createElement("p");ok.className="ok";ok.textContent="Đã gửi, cảm ơn "+n+"! Thầy Bình sẽ gọi lại số "+p+" sớm.";f.replaceWith(ok);scroll();ev("chatbox-dang-ky","Chatbox: để lại số điện thoại")})
+    .catch(function(){bt.disabled=false;bt.textContent="Gửi số điện thoại";er.textContent="Mạng chập chờn, em bấm gửi lại hoặc gọi 0989 465 017.";er.hidden=false})});
+  msgs.appendChild(f);scroll();setTimeout(function(){f.querySelector("input").focus({preventScroll:true})},50)}
+var ERR={nhieu:"Hôm nay em đã hỏi khá nhiều rồi. Em gọi hoặc nhắn Zalo Thầy Bình 0989 465 017 để được tư vấn tiếp nhé.",het:"Trợ lý đang quá tải. Em gọi hoặc nhắn Zalo Thầy Bình 0989 465 017 nhé.",ban:"Trợ lý đang bận, em hỏi lại sau ít phút hoặc nhắn Zalo 0989 465 017.","chua-cai":"Trợ lý đang được cài đặt. Em gọi hoặc nhắn Zalo 0989 465 017 nhé."};
+function setBusy(b){busy=b;send.classList.toggle("stop",b);send.textContent=b?"■":"➤";send.setAttribute("aria-label",b?"Dừng":"Gửi")}
+function ask(text){text=String(text||"").trim().slice(0,500);if(!text||busy)return;
+  add("u",esc(text));q.value="";grow();nq++;if(nq===1)ev("chatbox-hoi","Chatbox: hỏi câu đầu tiên");
+  turns.push({role:"user",content:text});
+  var bub=add("b think",'<span class="dots"><i></i><i></i><i></i></span> Đang trả lời…');setBusy(true);
+  ctl=window.AbortController?new AbortController():null;
+  var h=turns.slice(-10);while(h.length&&h[0].role!=="user")h.shift();
+  fetch(U,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"chat",id:ID,msgs:h}),signal:ctl&&ctl.signal})
+  .then(function(r){return r.json()}).then(function(j){
+    if(!j.ok){turns.pop();bub.className="m b think";bub.textContent=ERR[j.err]||"Mạng đang chập chờn, em hỏi lại giúp Trợ lý nhé. Cần gấp: gọi hoặc Zalo 0989 465 017.";return}
+    var s=split(j.text);bub.className="m b";bub.innerHTML=md(s.body||"Em hỏi lại giúp Trợ lý nhé.");turns.push({role:"assistant",content:j.text});
+    acts(s.meta);if(s.meta&&s.meta.form)lead()})
+  .catch(function(e){turns.pop();bub.className="m b think";bub.textContent=(e&&e.name==="AbortError")?"Đã dừng.":"Mạng đang chập chờn, em hỏi lại giúp Trợ lý nhé. Cần gấp: gọi hoặc Zalo 0989 465 017."})
+  .then(function(){setBusy(false)})}
+function grow(){q.style.height="auto";q.style.height=Math.min(q.scrollHeight,96)+"px"}
+function open(){box.hidden=false;fab.hidden=true;document.documentElement.classList.add("tl-open");
+  if(!started){started=true;ev("chatbox-mo","Chatbox: mở");
+    add("b","<p>Chào em! Trợ lý tuyển sinh VCET đây. Em hỏi gì về <b>32 ngành, học phí, miễn giảm, hồ sơ, ký túc xá</b> cũng được.</p><p>Em đang là:</p>");
+    acts(null,["Em học lớp 9","Em học lớp 12","Em có bằng trung cấp","Tôi là phụ huynh"]);
+    acts(null,["Ngành nào dễ xin việc?","Học phí bao nhiêu?","Hồ sơ cần gì?"])}
+  if(matchMedia("(min-width:900px)").matches)q.focus()}
+function close(){box.hidden=true;fab.hidden=false;document.documentElement.classList.remove("tl-open")}
+if(!U){fab.hidden=true;return}
+fab.addEventListener("click",open);$("#tl-x").addEventListener("click",close);$("#tl-sdt").addEventListener("click",lead);
+q.addEventListener("input",grow);q.addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();ask(q.value)}});
+$("#tl-form").addEventListener("submit",function(e){e.preventDefault();if(busy){if(ctl)ctl.abort();return}ask(q.value)});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!box.hidden)close()});
+var Z=[].slice.call(document.querySelectorAll("#rf,#lead,.lead-sec form,.tn-ov,#trac-nghiem"));function an(){var h=innerHeight,x=false,a=document.activeElement;if(a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)&&!box.contains(a))x=true;if(!x)for(var i=0;i<Z.length;i++){var r=Z[i].getBoundingClientRect();if(r.height&&r.top<h*.85&&r.bottom>h*.25){x=true;break}}fab.classList.toggle("an",x)}
+addEventListener("scroll",an,{passive:true});addEventListener("resize",an);document.addEventListener("focusin",an);document.addEventListener("focusout",function(){setTimeout(an,50)});an();
+})();
+</script>
+
 </body>
 </html>
