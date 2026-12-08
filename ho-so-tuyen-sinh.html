@@ -133,6 +133,7 @@ theo("l-done","dang-ky-thanh-cong","Gửi đăng ký tư vấn thành công");th
 theo("r-done","dang-ky-thanh-cong","Gửi đăng ký tư vấn thành công");theo("nhs-done","nop-ho-so-thanh-cong","Gửi hồ sơ online thành công");
 var q=document.getElementById("quiz");if(q)new MutationObserver(function(){if(!da.q&&q.querySelector(".qres")){da.q=1;ev("trac-nghiem-xong","Làm xong trắc nghiệm")}}).observe(q,{childList:true,subtree:true})})();</script><!--dem-luot-->
 <script>(function(){var F=document.querySelectorAll(".fabs,.fab-call,.bubble");if(!F.length)return;var Z=[].slice.call(document.querySelectorAll("#rf,#nhs-form,#lead,.lead-sec form,.tn-ov,.pick"));function u(){var y=scrollY,h=innerHeight,an=y<240;if(!an){var a=document.activeElement;if(a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName))an=true}if(!an)for(var i=0;i<Z.length;i++){var r=Z[i].getBoundingClientRect();if(r.top<h*.85&&r.bottom>h*.25&&r.height){an=true;break}}F.forEach(function(f){f.classList.toggle("fab-an",an)})}addEventListener("scroll",u,{passive:true});addEventListener("resize",u);document.addEventListener("focusin",u);document.addEventListener("focusout",function(){setTimeout(u,50)});u()})();</script>
+
 <!-- Trợ lý tuyển sinh (chatbox AI) – Bản 59, Thầy duyệt 08/12/2026 -->
 <style>
 #tl-fab{position:fixed;z-index:60;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(84px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:11px 16px 11px 12px;background:#274081;color:#fff;font:800 .95rem/1.2 "Be Vietnam Pro",system-ui,sans-serif;box-shadow:0 10px 24px rgba(13,24,56,.35);cursor:pointer}
@@ -229,6 +230,7 @@ function ask(text){text=String(text||"").trim().slice(0,500);if(!text||busy)retu
   var bub=add("b think",'<span class="dots"><i></i><i></i><i></i></span> Đang trả lời…');setBusy(true);
   ctl=window.AbortController?new AbortController():null;
   var h=turns.slice(-10);while(h.length&&h[0].role!=="user")h.shift();
+  var H1=document.querySelector("h1");var CTX=(H1?H1.textContent:document.title).replace(/\s+/g," ").trim().slice(0,80);h=h.map(function(x,i){return i===0&&CTX?{role:x.role,content:"[Người hỏi đang xem trang: "+CTX+"] "+x.content}:x});
   fetch(U,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"chat",id:ID,msgs:h}),signal:ctl&&ctl.signal})
   .then(function(r){return r.json()}).then(function(j){
     if(!j.ok){turns.pop();bub.className="m b think";bub.textContent=ERR[j.err]||"Mạng đang chập chờn, em hỏi lại giúp Trợ lý nhé. Cần gấp: gọi hoặc Zalo 0989 465 017.";return}
