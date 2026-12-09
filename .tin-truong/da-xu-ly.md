@@ -1,12 +1,12 @@
 # Trạng thái xử lý tin tức VCET
 
-Ngày cập nhật: 08/12/2026
+Ngày cập nhật: 09/12/2026
 
 ## 4 tin đang hiện trên index.html (khối <div class="news">)
-1. newid 474 (có ảnh) — 08/12/2026 — VCET đạt Giải Nhất toàn đoàn Hội giảng 2026
-2. newid 463 (có ảnh) — 02/12/2026 — VCET tham gia Hội trại Văn hóa Phú Thọ 2026
-3. newid 461 (có ảnh) — 24/11/2026 — Học sinh khối 12 trải nghiệm hành trình về nguồn
-4. newid 458 (có ảnh) — 20/11/2026 — Gặp mặt kỷ niệm 44 năm Ngày Nhà giáo
+1. newid 475 (có ảnh) — 09/12/2026 — Học sinh khối 11 học tập, trải nghiệm thực tế
+2. newid 474 (có ảnh) — 08/12/2026 — VCET đạt Giải Nhất toàn đoàn Hội giảng 2026
+3. newid 463 (có ảnh) — 02/12/2026 — VCET tham gia Hội trại Văn hóa Phú Thọ 2026
+4. newid 461 (có ảnh) — 24/11/2026 — Học sinh khối 12 trải nghiệm hành trình về nguồn
 
 ## Việc đã làm lần này (11/11/2026)
 - Đã mở được web trường (vp-cet.edu.vn) nhờ môi trường mới "tuyensinhvcet.github.io" có cho phép tên miền này.
@@ -42,8 +42,11 @@ Ngày cập nhật: 08/12/2026
 ## Lần chạy 08/12/2026
 - Tin mới: 474 (Giải Nhất toàn đoàn Hội giảng GDNN Phú Thọ) → đã đưa lên, có ảnh (ảnh đầu có băng-rôn chính trị nên dùng ảnh thứ 7); gỡ 457 và xóa ảnh 457.jpg.
 
+## Lần chạy 09/12/2026
+- Tin mới: 475 (HS khối 11 tham quan Bảo tàng Lịch sử Quân đội, Ba Vì) → đã đưa lên, có ảnh; gỡ 458 và xóa ảnh 458.jpg.
+
 ## Mọi newid đã xem (không xử lý lại ở các lần sau)
-474, 465, 464, 463, 461, 458, 457, 456, 455, 454, 453, 451, 450, 449, 448, 447, 446, 442, 441, 438, 437, 436, 435, 429, 428, 425, 424, 423, 422, 421, 418, 417, 411, 410, 403, 402, 401, 395, 394, 393, 390, 385, 384, 378, 377, 376, 373, 368, 361, 359, 353, 352, 347, 343, 340, 319, 218, 217, 215, 192, 180, 98, 70, 60, 58, 56, 54, 53, 51, 49, 47, 46, 45, 44, 43, 41, 40, 39, 38, 36
+475, 474, 465, 464, 463, 461, 458, 457, 456, 455, 454, 453, 451, 450, 449, 448, 447, 446, 442, 441, 438, 437, 436, 435, 429, 428, 425, 424, 423, 422, 421, 418, 417, 411, 410, 403, 402, 401, 395, 394, 393, 390, 385, 384, 378, 377, 376, 373, 368, 361, 359, 353, 352, 347, 343, 340, 319, 218, 217, 215, 192, 180, 98, 70, 60, 58, 56, 54, 53, 51, 49, 47, 46, 45, 44, 43, 41, 40, 39, 38, 36
 
 ## Đề xuất chờ Thầy Bình duyệt
 - newid 450 (13/11/2026): VCET tham gia Liên minh hợp tác GDNN Trung – Việt lưu vực sông Hồng (giữ vai trò Chủ tịch và Thư ký phía Việt Nam) và ký thỏa thuận khung "Xưởng Hồng Hà" với Trường CĐ Kỹ thuật Nghề Hồng Hà (Vân Nam, Trung Quốc). Là đối tác mới đã ký kết nên chưa tự đưa lên web. Nguồn: https://vp-cet.edu.vn/index.php?cat=1&cateid=1&newid=450
