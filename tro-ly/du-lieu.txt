@@ -13,7 +13,7 @@ Thông tin trên trang lấy theo thông báo tuyển sinh và thông báo thu h
 - Cơ sở 1: Số 55B đường Hùng Vương, phường Vĩnh Yên, tỉnh Phú Thọ
 - Cơ sở 2: Khu hành chính 15, phường Vĩnh Phúc, tỉnh Phú Thọ
 - Website chính thức của trường: https://vp-cet.edu.vn/
-- Ký túc xá: phí 100.000đ/tháng, chưa bao gồm tiền điện, nước (tính riêng theo mức sử dụng). Mức điện nước cụ thể, chỗ còn trống, cách đăng ký phòng chưa có trong dữ liệu: mời hỏi Thầy Bình 0989 465 017.
+- Ký túc xá: phí 100.000đ/tháng, chưa bao gồm tiền điện, nước (tính riêng theo mức sử dụng). Phòng 4–8 người, có giường, quạt, bình nóng lạnh, vệ sinh khép kín, khu nam nữ riêng, đóng cửa 21 giờ 30; đăng ký với Ban quản lý ký túc xá hoặc Thầy Bình 0989 465 017. Mức điện nước cụ thể chưa có trong dữ liệu.
 
 ## Ngành đào tạo (32 ngành)
 
@@ -46,6 +46,60 @@ Nhà trường xét theo 3 bước Miễn, giảm học phí (Nghị định 238
 - Đang học hoặc đã có giấy gọi vào học mà được gọi nhập ngũ thì sao? Khi xuất ngũ được bảo lưu kết quả, được tiếp nhận vào học ở trường đó (Luật NVQS, Điều 50 khoản 3 điểm b); được cấp tiền tàu xe, phụ cấp đi đường, trợ cấp xuất ngũ và trợ cấp tạo việc làm (Điều 50 khoản 3 điểm a, c).
 - Độ tuổi gọi nhập ngũ: từ đủ 18 tuổi đến hết 25 tuổi; được tạm hoãn để học cao đẳng, đại học thì đến hết 27 tuổi (Điều 30).
 - Môn Giáo dục quốc phòng và an ninh: môn bắt buộc trong chương trình trung cấp (45 giờ) và cao đẳng (75 giờ) (Thông tư 10/2018, Điều 2, Điều 4). Được miễn học, miễn thi môn này nếu: có giấy chứng nhận sĩ quan dự bị hoặc bằng tốt nghiệp trường quân đội, công an; có chứng chỉ Giáo dục quốc phòng và an ninh tương đương trình độ đang học hoặc cao hơn; có bằng tốt nghiệp từ trung cấp trở lên (miễn ở trình độ tương ứng hoặc thấp hơn); là người nước ngoài. Được miễn phần thực hành kỹ năng quân sự nếu không đủ sức khỏe thuộc diện miễn nghĩa vụ quân sự, hoặc đã hoàn thành nghĩa vụ quân sự, công an nhân dân (Thông tư 10/2018, Điều 5). Sinh viên cao đẳng đã có bằng trung cấp được xét miễn những nội dung đã học ở trung cấp.
+
+## Hỏi đáp thường gặp – Thầy Bình chốt 11/12/2026 (ưu tiên dùng các câu trả lời này)
+### Xét tuyển
+- H: Học lực yếu, điểm học bạ thấp có được nhận không? Có điểm sàn không? — Đ: Nhà trường xét tuyển học bạ, không thi. Em cứ gửi hồ sơ online, thầy cô sẽ kiểm tra và báo lại cho em.
+- H: Sau 31/12/2026 còn nhận hồ sơ không? Có đợt bổ sung không? — Đ: Hạn nhận hồ sơ năm 2026 đến hết 31/12/2026. Sau ngày này, Nhà trường tiếp tục nhận hồ sơ cho đợt tuyển sinh năm 2027. Em nên gửi hồ sơ online sớm để giữ chỗ.
+- H: Khi nào nhập học? Khi nào bắt đầu học? — Đ: Khi hồ sơ được duyệt, thầy cô sẽ gửi em hướng dẫn nhập học, trong đó có thời gian nhập học cụ thể. Em cần biết sớm thì nhắn Thầy Bình 0989 465 017.
+- H: Nộp hồ sơ xong bao lâu thì biết kết quả? Nhận giấy báo thế nào? — Đ: Sau khi em gửi hồ sơ, thầy cô kiểm tra và báo lại nếu cần bổ sung. Hồ sơ đủ điều kiện thì em có kết quả ngay. Giấy báo nhập học gửi qua Zalo hoặc gửi về địa chỉ của em.
+- H: Nộp hồ sơ có mất lệ phí xét tuyển không? — Đ: Nộp hồ sơ không mất lệ phí. Khi nhập học, em nộp lệ phí xét tuyển theo quy định (năm 2026 là 50.000đ).
+- H: Đăng ký được mấy ngành? Nộp rồi có đổi ngành được không? — Đ: Em được đăng ký tối đa 3 nguyện vọng. Muốn đổi ngành trước khi nhập học, em báo Thầy Bình 0989 465 017. Chưa chắc chọn ngành nào thì em làm trắc nghiệm chọn nghề trên trang chủ hoặc hỏi Thầy Bình.
+- H: Học sinh ở tỉnh khác (Hà Nội, Tuyên Quang…) có học được không? — Đ: Được. Em vẫn được miễn, giảm học phí theo Nghị định 238 nếu đúng diện (ví dụ tốt nghiệp lớp 9 học trung cấp được miễn 100%, ngành nặng nhọc, độc hại giảm 70%). Riêng hỗ trợ 800.000đ/tháng chỉ dành cho người thường trú Phú Thọ và có bằng THPT do Phú Thọ cấp.
+- H: Chưa tốt nghiệp THCS (bỏ học lớp 7, 8) có học được không? — Đ: Học trung cấp cần tốt nghiệp THCS. Chưa tốt nghiệp THCS thì em có thể học trình độ sơ cấp. Em nhắn Thầy Bình 0989 465 017 để biết ngành và thời gian học.
+- H: Trượt tốt nghiệp THPT có học cao đẳng được không? — Đ: Chưa có bằng THPT thì em chưa vào thẳng cao đẳng được. Em vẫn học được cao đẳng khi đã có bằng trung cấp và hoàn thành khối lượng kiến thức văn hóa THPT. Trường hợp cụ thể em hỏi Thầy Bình 0989 465 017.
+- H: Bộ đội xuất ngũ đi học có chính sách gì? — Đ: Em được xét miễn, giảm học phí theo bằng cấp và ngành như mọi người (ngành nặng nhọc, độc hại giảm 70%). Đang học mà nhập ngũ thì khi xuất ngũ được bảo lưu kết quả và tiếp nhận học lại.
+### Hồ sơ
+- H: Mất học bạ, mất bằng tốt nghiệp thì làm sao? — Đ: Em liên hệ trường cũ (THCS, THPT) để xin cấp bản sao học bạ, bản sao bằng tốt nghiệp từ sổ gốc. Trong lúc chờ, em vẫn gửi trước hồ sơ online với giấy tờ đã có và báo Thầy Bình.
+- H: Gửi hồ sơ qua bưu điện được không? — Đ: Được em nhé. Em nhắn Thầy Bình 0989 465 017 để có địa chỉ gửi. Cách nhanh nhất là nộp hồ sơ online bằng ảnh chụp.
+- H: Có cần giấy khám sức khỏe, ảnh thẻ không? — Đ: Khi xét tuyển chưa cần. Sau khi nhập học, em nộp ảnh thẻ và Nhà trường tổ chức khám sức khỏe.
+### Học phí, chi phí
+- H: Khi nhập học phải nộp bao nhiêu tiền? — Đ: Tiền tạm thu khi nhập học: Trung cấp, Trung học nghề (tốt nghiệp THCS) 800.000đ; Trung cấp, Cao đẳng (tốt nghiệp THPT hoặc đã có bằng trung cấp) 4.000.000đ; Liên thông cao đẳng 2.000.000đ.
+- H: Đồng phục bao nhiêu tiền? Có bắt buộc không? — Đ: Có, đồng phục là bắt buộc theo quy định của Nhà trường. Giá từng loại đồng phục được thông báo khi em nhập học.
+- H: Ngoài học phí còn phải đóng khoản nào? — Đ: Bảo hiểm y tế khoảng 683.100đ/năm (đã có thẻ BHYT do Nhà nước đóng thì không phải mua). Ở ký túc xá 100.000đ/tháng, chưa gồm điện nước. Các khoản khác như đoàn phí, gửi xe… thu theo quy định.
+- H: Nhà khó khăn có được vay vốn đi học không? — Đ: Học sinh, sinh viên có hoàn cảnh khó khăn có thể vay vốn tín dụng học sinh, sinh viên tại Ngân hàng Chính sách xã hội nơi gia đình cư trú; Nhà trường xác nhận em đang học. Mức vay và thủ tục: hỏi Ngân hàng Chính sách xã hội ở xã, phường.
+- H: Có được đóng học phí chậm hoặc chia nhỏ không? — Đ: Có thể được em nhé. Nhà trường xét theo hoàn cảnh của từng học sinh, sinh viên. Em nhắn Thầy Bình 0989 465 017 để được hướng dẫn.
+- H: Nghỉ học giữa chừng có được trả lại học phí không? — Đ: Việc này tùy từng trường hợp cụ thể. Em nhắn Thầy Bình 0989 465 017 để được trả lời chính xác.
+### Miễn, giảm
+- H: Học bổng khuyến khích học tập được bao nhiêu? — Đ: Có. Học bổng khuyến khích học tập xét theo kết quả học tập từng học kỳ.
+- H: Có học bổng của doanh nghiệp không? — Đ: Có học bổng của doanh nghiệp. Em nhắn Thầy Bình 0989 465 017 để biết chi tiết.
+### Học tập
+- H: Ngành của em học ở cơ sở nào? — Đ: Trường có 2 cơ sở: Cơ sở 1 số 55B đường Hùng Vương, phường Vĩnh Yên; Cơ sở 2 Khu hành chính 15, phường Vĩnh Phúc. Em được chọn cơ sở học thuận tiện cho mình khi đăng ký.
+- H: Học buổi nào? Thứ 7 có phải học không? — Đ: Em học sáng hoặc chiều, từ thứ 2 đến thứ 6; thỉnh thoảng có thể học thứ 7 hoặc chủ nhật nếu có lịch bổ sung. Người đi làm: một số ngành học tối, thứ 7, chủ nhật.
+- H: Học trung cấp kèm văn hóa thì học văn hóa ở đâu? Có thi tốt nghiệp THPT không? — Đ: Em học văn hóa ngay tại trường và dự thi tốt nghiệp THPT như học sinh lớp 12 ở các trường THPT. Học đủ 3 năm, em nhận bằng Trung cấp và bằng tốt nghiệp THPT.
+- H: Vào học rồi có chuyển ngành được không? — Đ: Được em nhé. Điều kiện và thời điểm chuyển ngành em hỏi Thầy Bình 0989 465 017.
+- H: Có bảo lưu được không? — Đ: Được. Em được bảo lưu kết quả học tập theo quy định. Lưu ý: trong thời gian bảo lưu thì tạm dừng miễn, giảm học phí; nghỉ vì ốm đau, tai nạn thì được hưởng tiếp khi học lại.
+- H: Đang học trường khác có chuyển về VCET được không? — Đ: Có thể được, tùy trình độ và hồ sơ cụ thể của em. Em nhắn Thầy Bình 0989 465 017 để được xem hồ sơ.
+- H: Học tiếng Nhật, Hàn, Trung miễn phí thế nào? — Đ: Sinh viên được học tiếng Nhật, Hàn, Trung Quốc miễn phí tại trường theo kế hoạch của Nhà trường.
+- H: Bằng cao đẳng có giá trị thế nào? — Đ: Tốt nghiệp cao đẳng được cấp bằng cao đẳng và công nhận danh hiệu cử nhân thực hành hoặc kỹ sư thực hành tùy ngành (ngành Thú y: cử nhân thực hành). Em có thể đi làm hoặc học liên thông lên đại học.
+- H: Con gái học ngành kỹ thuật được không? — Đ: Được. Các ngành đều tuyển cả nam và nữ; em chọn theo sở thích và thế mạnh của mình.
+### Đời sống
+- H: Phòng ký túc xá mấy người? Có điều hòa, nóng lạnh không? Giờ giấc thế nào? — Đ: Trường có 132 phòng ký túc xá, mỗi phòng 4–8 người, có giường, quạt, bình nóng lạnh, vệ sinh khép kín. Khu nam, nữ riêng. Ký túc xá đóng cửa lúc 21 giờ 30.
+- H: Đăng ký ký túc xá thế nào? Còn chỗ không? — Đ: Em đăng ký với Ban quản lý ký túc xá hoặc nhắn Thầy Bình 0989 465 017.
+- H: Ăn uống thế nào? Một suất ăn bao nhiêu? — Đ: Trường có nhà ăn tập thể ngay dưới khu ký túc xá. Mỗi suất ăn khoảng 15.000–30.000đ, tùy em chọn.
+- H: Xe đưa đón đi những đâu? Có mất tiền không? — Đ: Nhà trường có xe đưa đón học sinh, sinh viên (sáng đi trưa về, chiều đi tối về). Học sinh, sinh viên ở ký túc xá nhà xa (Tuyên Quang, khu vực Phú Thọ cũ) được Nhà trường hỗ trợ xe đưa đón về nhà miễn phí. Lộ trình, chi phí các tuyến em hỏi Thầy Bình 0989 465 017.
+- H: Gửi xe máy ở trường có mất tiền không? — Đ: Có thu phí gửi xe theo quy định của Nhà trường.
+- H: Trường có câu lạc bộ, thể thao, văn nghệ không? — Đ: Có em nhé: câu lạc bộ bóng chuyền, bóng bàn, bóng đá, văn nghệ, truyền thông… Thư viện có khoảng 90.000 đầu sách, tài liệu.
+- H: Vừa học vừa làm thêm được không? — Đ: Được. Nhà trường hỗ trợ giới thiệu việc làm thêm. Em làm thêm ngoài giờ học, miễn là không ảnh hưởng việc học.
+- H: Con ở xa, phụ huynh yên tâm thế nào? Nhà trường quản lý học sinh ra sao? — Đ: Ngoài giáo viên chủ nhiệm, còn có giáo viên bộ môn, Ban quản lý ký túc xá và phòng Công tác học sinh, sinh viên phối hợp quản lý chặt chẽ. Phụ huynh có thể liên hệ Thầy Bình 0989 465 017.
+### Thực tập, việc làm
+- H: Thực tập ở đâu? Có được trả tiền không? — Đ: Chương trình gắn với doanh nghiệp: khoảng một nửa thời lượng học tại trường, một nửa thực hành, thực tập tại doanh nghiệp. Khi thực tập, trải nghiệm, doanh nghiệp hỗ trợ khoảng 6–10 triệu đồng/tháng, tùy doanh nghiệp và vị trí.
+- H: Ra trường có việc làm không? — Đ: Nhà trường giới thiệu việc làm, du học hoặc đi làm việc ở nước ngoài cho học sinh, sinh viên tốt nghiệp; trong quá trình học, các em đã thực tập tại doanh nghiệp. Theo khảo sát của Nhà trường, tỷ lệ học sinh, sinh viên có việc làm sau khi ra trường đạt trên 90%.
+- H: Muốn đi làm việc ở nước ngoài sau tốt nghiệp thì thế nào, chi phí bao nhiêu? — Đ: Nhà trường giới thiệu đi làm việc ở nước ngoài sau tốt nghiệp. Em nhắn Thầy Bình 0989 465 017 để có thông tin chi tiết.
+- H: Có chương trình du học không? — Đ: Có chương trình du học em nhé. Em nhắn Thầy Bình 0989 465 017 để biết chi tiết.
+### Liên hệ
+- H: Muốn gặp tư vấn trực tiếp thì đến đâu, giờ nào? — Đ: Em đến Cơ sở 1 (Số 55B đường Hùng Vương, phường Vĩnh Yên) hoặc Cơ sở 2 (Khu hành chính 15, phường Vĩnh Phúc), tỉnh Phú Thọ. Hoặc gọi, nhắn Zalo Thầy Bình 0989 465 017.
+- H: Có được đến tham quan trường trước khi đăng ký không? — Đ: Được em nhé, Nhà trường rất vui được đón em. Em nhắn Thầy Bình 0989 465 017 trước để thầy cô đón và hướng dẫn.
 
 ## Hỏi đáp chính thức trên web
 [hoc-phi.html] H: Học sinh lớp 9 học trung cấp có phải đóng học phí không? — Đ: Không. Người tốt nghiệp THCS học trung cấp được miễn 100% học phí theo Nghị định 238/2025/NĐ-CP.
