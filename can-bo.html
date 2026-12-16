@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dành cho cán bộ – Tuyển sinh VCET</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Be Vietnam Pro',system-ui,sans-serif;background:#F4F7FC;color:#1C2233}
+header{background:#0D1838;color:#fff;padding:22px 20px}header .in,main{max-width:560px;margin:0 auto}
+header small{color:#AEB9D6}h1{margin:6px 0 0;font-size:22px;font-weight:800}
+main{padding:18px 18px 40px;display:flex;flex-direction:column;gap:14px}
+.box{background:#fff;border:1px solid #E2E8F2;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px}
+label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:#4A5468}
+input{border:1px solid #D5DDEA;border-radius:10px;padding:13px 12px;font:inherit;font-size:16px;font-weight:400;color:#1C2233;background:#fff}
+.hint{font-weight:400;font-size:12px;color:#4A5468}
+button,.btn{border:0;border-radius:12px;padding:14px;font:inherit;font-weight:800;font-size:16px;cursor:pointer;text-align:center;text-decoration:none;display:block}
+.y{background:#FFC43D;color:#0D1838}.p{background:#274081;color:#fff}.w{background:#fff;border:1px solid #CBD5E6;color:#274081}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.note{background:#E6EEFB;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.5}
+.msg{font-size:14px;border-radius:10px;padding:10px 12px}.ok{background:#E4F4EA;color:#1C6B34}.er{background:#FDECEC;color:#9B1C1C}
+code{font-size:15px;color:#0E638F;word-break:break-all}[hidden]{display:none!important}a{color:#0E638F}
+</style>
+</head>
+<body>
+<header><div class="in"><small>Trường Cao đẳng Kỹ thuật - Công nghệ Vĩnh Phúc · Tuyển sinh</small><h1 id="tt">Dành cho cán bộ tư vấn tuyển sinh</h1><div id="who" style="font-size:14px;color:#D5DDEA;margin-top:4px"></div></div></header>
+<main>
+  <p id="load" class="note">Đang tải…</p>
+
+  <section id="sua" class="box" hidden>
+    <div class="note">Học sinh mở link tuyển sinh của thầy/cô sẽ thấy các thông tin này để gọi, nhắn Zalo, Messenger.</div>
+    <label>Số điện thoại<input id="sdt" type="tel" inputmode="numeric" autocomplete="tel"></label>
+    <label>Số Zalo<input id="zalo" type="tel" inputmode="numeric"><span class="hint">Để trống nếu trùng số điện thoại.</span></label>
+    <label>Link Facebook (để học sinh nhắn Messenger)<input id="fb" type="url" placeholder="facebook.com/…"><span class="hint">Mở Facebook → trang cá nhân → ⋯ → Sao chép liên kết.</span></label>
+    <p class="hint" style="margin:0">Họ tên, đơn vị, Gmail: liên hệ Trung tâm Tuyển sinh để sửa.</p>
+    <p id="m1" class="msg" hidden></p>
+    <button class="y" id="luu">Lưu – có hiệu lực ngay</button>
+  </section>
+
+  <section id="link" class="box" hidden>
+    <b>Link tuyển sinh của thầy/cô</b>
+    <code id="lk"></code>
+    <div class="row"><button class="p" id="cp">Sao chép link</button><a class="btn w" id="xem" target="_blank" rel="noopener">Xem trang</a></div>
+    <div style="font-size:14px;color:#4A5468">Học sinh đăng ký qua link: <b id="dk">0</b> · <a id="sh" target="_blank" rel="noopener" hidden>Mở Google Sheet của tôi</a><span id="nosh">Sheet riêng tự tạo khi có học sinh đăng ký đầu tiên.</span></div>
+  </section>
+
+  <section id="quen" class="box" hidden>
+    <b>Lấy lại link sửa thông tin</b>
+    <p style="margin:0;font-size:14px;line-height:1.5">Nhập số điện thoại hoặc Gmail thầy/cô đã đăng ký với Nhà trường. Link sửa sẽ được gửi vào Gmail của thầy/cô.</p>
+    <label>Số điện thoại hoặc Gmail<input id="q" autocomplete="email"></label>
+    <input id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+    <p id="m2" class="msg" hidden></p>
+    <button class="p" id="gui">Gửi link vào Gmail</button>
+  </section>
+  <p style="font-size:13px;color:#4A5468;text-align:center"><a href="./">← Về trang tuyển sinh</a></p>
+</main>
+<script>
+(function(){"use strict";
+var API="https://script.google.com/macros/s/AKfycbzNSQJMOURAFVrGaNKgF0lqLLHR6SoTt3_0mY6zGAkjFrUcqTPgSRrxsYcU5XJZdKblrQ/exec";
+var $=function(s){return document.getElementById(s)};
+var t=(new URLSearchParams(location.search).get("t")||"").replace(/[^a-f0-9]/gi,"");
+function post(o){return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(o)}).then(function(r){return r.json()})}
+function msg(e,txt,ok){e.textContent=txt;e.className="msg "+(ok?"ok":"er");e.hidden=false}
+function moQuen(){$("load").hidden=true;$("quen").hidden=false}
+if(!t){moQuen()}else{
+  post({action:"cb-sua-xem",t:t}).then(function(j){
+    if(!j.ok){$("load").textContent="Link sửa không còn hiệu lực. Thầy/cô lấy lại link bên dưới.";$("quen").hidden=false;return}
+    $("load").hidden=true;$("sua").hidden=false;$("link").hidden=false;
+    $("tt").textContent="Thông tin của tôi";$("who").textContent=j.ten+" · "+j.donvi;
+    $("sdt").value=j.sdt||"";$("zalo").value=j.zalo||"";$("fb").value=j.fb||"";
+    $("lk").textContent=j.link.replace("https://","");$("xem").href=j.link;$("dk").textContent=j.sodk||0;
+    if(j.sheet){$("sh").href=j.sheet;$("sh").hidden=false;$("nosh").hidden=true}
+    $("cp").onclick=function(){navigator.clipboard.writeText(j.link).then(function(){$("cp").textContent="Đã sao chép"},function(){})};
+  }).catch(function(){$("load").textContent="Chưa tải được. Thầy/cô thử tải lại trang."});
+}
+$("luu").onclick=function(){var b=this;b.disabled=true;b.textContent="Đang lưu…";
+  post({action:"cb-sua-luu",t:t,sdt:$("sdt").value,zalo:$("zalo").value,fb:$("fb").value}).then(function(j){
+    var L={sdt:"Số điện thoại cần 10 số, bắt đầu bằng 0.",zalo:"Số Zalo cần 10 số, bắt đầu bằng 0.",fb:"Link Facebook chưa đúng (cần bắt đầu bằng facebook.com/…).",token:"Link sửa đã hết hiệu lực."};
+    j.ok?msg($("m1"),"Đã lưu. Link tuyển sinh của thầy/cô hiện thông tin mới trong vài phút.",true):msg($("m1"),L[j.err]||"Chưa lưu được, thử lại.");
+  }).catch(function(){msg($("m1"),"Chưa lưu được, thử lại.")}).finally(function(){b.disabled=false;b.textContent="Lưu – có hiệu lực ngay"})};
+$("gui").onclick=function(){var b=this,q=$("q").value.trim();if(q.length<6){msg($("m2"),"Nhập số điện thoại hoặc Gmail.");return}
+  b.disabled=true;post({action:"cb-quen",q:q,hp:$("hp").value}).then(function(j){msg($("m2"),j.msg||"Nếu thông tin khớp, link sửa đã được gửi vào Gmail của thầy/cô.",true)})
+  .catch(function(){msg($("m2"),"Chưa gửi được, thử lại.")}).finally(function(){b.disabled=false})};
+})();
+</script>
+</body>
+</html>

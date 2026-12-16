@@ -1,0 +1,123 @@
+/* Link tuyển sinh của cán bộ (Bản 60 – thử). tuyensinhvcet.vn/?gt=MÃ
+ * - Nhớ tối đa 3 mã cán bộ trong 60 ngày (localStorage "vcet-cb").
+ * - Hiện thẻ "Thầy/cô tư vấn cho em", đổi nút Gọi/Zalo sang cán bộ, thêm Messenger.
+ * - Đăng ký gửi kèm mã cán bộ (gt) → về Google Sheet riêng của cán bộ.
+ * - Chatbox biết cán bộ để mời liên hệ đúng người.
+ */
+(function () {
+  "use strict";
+  var API = "https://script.google.com/macros/s/AKfycbzNSQJMOURAFVrGaNKgF0lqLLHR6SoTt3_0mY6zGAkjFrUcqTPgSRrxsYcU5XJZdKblrQ/exec";
+  var SO = "0989465017", FANPAGE = "https://m.me/thaybinhhuongnghiep";
+  var KEY = "vcet-cb", NGAY = 60 * 864e5, MA = /^[A-Z2-9]{6}$/;
+  var ds = [];
+  try { ds = JSON.parse(localStorage.getItem(KEY) || "[]").filter(function (x) { return x && MA.test(x.m) && Date.now() - x.t < NGAY; }); } catch (e) { ds = []; }
+  try {
+    var g = (new URLSearchParams(location.search).get("gt") || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+    if (MA.test(g)) { ds = ds.filter(function (x) { return x.m !== g; }); ds.unshift({ m: g, t: Date.now() }); ds = ds.slice(0, 3); }
+    localStorage.setItem(KEY, JSON.stringify(ds));
+  } catch (e) {}
+  var maList = ds.map(function (x) { return x.m; });
+  var CB = null;
+
+  // Gửi kèm mã cán bộ khi đăng ký; báo chatbox biết cán bộ
+  var of = window.fetch;
+  if (of) window.fetch = function (u, o) {
+    try {
+      if (String(u).indexOf(API) === 0 && o && typeof o.body === "string" && maList.length) {
+        var d = JSON.parse(o.body);
+        if (!d.action && d.phone) { d.gt = maList; d.page = location.pathname + location.search; o = Object.assign({}, o, { body: JSON.stringify(d) }); }
+        else if (d.action === "chat" && CB && d.msgs && d.msgs[0] && d.msgs[0].role === "user") {
+          d.msgs[0].content = "[Học sinh mở web từ link của thầy/cô " + CB.ten + " (" + CB.donvi + "), SĐT/Zalo " + fmt(CB.sdt) + ". Khi mời liên hệ tư vấn riêng, mời liên hệ thầy/cô này.] " + d.msgs[0].content;
+          o = Object.assign({}, o, { body: JSON.stringify(d) });
+        }
+      }
+    } catch (e) {}
+    return of.call(this, u, o);
+  };
+
+  function fmt(p) { return String(p).replace(/^(\d{4})(\d{3})(\d{3})$/, "$1 $2 $3"); }
+  function messLink(fb) {
+    if (!fb) return FANPAGE;
+    var m = String(fb).match(/facebook\.com\/(?:profile\.php\?id=(\d+)|([A-Za-z0-9.]+))/i);
+    if (m && (m[1] || (m[2] && !/^(share|groups|pages|people)$/i.test(m[2])))) return "https://m.me/" + (m[1] || m[2]);
+    return fb;
+  }
+  function el(t, a, h) { var e = document.createElement(t); for (var k in a) e.setAttribute(k, a[k]); if (h != null) e.innerHTML = h; return e; }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function track(n) { try { window.goatcounter && goatcounter.count({ path: n, event: true }); } catch (e) {} }
+
+  var css = ".cb-bar{background:#fff;border-bottom:1px solid #E2E8F2;font-family:inherit}.cb-bar .in{max-width:1280px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between}" +
+    ".cb-who{display:flex;gap:10px;align-items:center;min-width:0}.cb-av{width:40px;height:40px;border-radius:50%;background:#274081;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}" +
+    ".cb-who small{display:block;color:#4A5468;font-size:12px}.cb-who b{color:#1C2233;font-size:15px}.cb-act{display:flex;gap:8px;flex-wrap:wrap}" +
+    ".cb-act a{display:inline-flex;align-items:center;gap:6px;border-radius:10px;padding:9px 13px;font-weight:700;font-size:14px;text-decoration:none;min-height:40px}" +
+    ".cb-call{background:#E6EEFB;color:#274081}.cb-zalo{background:#E3F1FF;color:#0052CC}.cb-mess{background:#EEE8FF;color:#5B2BD6}" +
+    ".cb-note{font-size:12.5px;color:#4A5468;margin:8px 0 0;line-height:1.5}.cb-note b{color:#1C2233}" +
+    "@media(max-width:640px){.cb-act{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.cb-act a{justify-content:center;padding:9px 6px}.cb-n{display:none}}" +
+    "a.cb-mess-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#EEE8FF;color:#5B2BD6;border-radius:12px;padding:10px 14px;font-weight:700;text-decoration:none}";
+  var ICON = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">';
+  var I_CALL = ICON + '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>';
+  var I_CHAT = ICON + '<path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.8-.9L3 21l1.9-5.2A8.4 8.4 0 1 1 21 11.5z"/></svg>';
+
+  function themMessenger(link, nhan) {
+    // Messenger cạnh mọi nút Zalo trong menu và form (không thêm ở nút nổi để tránh chật màn hình)
+    [].forEach.call(document.querySelectorAll(".mm-ct,.lbtns,.rf-btns,form .zl-row"), function (box) {
+      if (box.querySelector(".cb-mess-btn")) return;
+      var a = el("a", { class: "cb-mess-btn", href: link, target: "_blank", rel: "noopener" }, I_CHAT + esc(nhan));
+      a.addEventListener("click", function () { track("messenger"); });
+      box.appendChild(a);
+    });
+  }
+
+  function apDung() {
+    document.head.appendChild(el("style", {}, css));
+    if (!CB) { themMessenger(FANPAGE, "Nhắn Messenger"); return; }
+    var sdt = CB.sdt, zalo = CB.zalo || CB.sdt, ml = messLink(CB.fb), ten = CB.ten;
+    // Đổi nút Gọi/Zalo sang cán bộ (giữ nguyên thẻ chuyên gia của Thầy Bình ở trang chủ)
+    [].forEach.call(document.querySelectorAll('a[href^="tel:' + SO + '"],a[href*="zalo.me/' + SO + '"]'), function (a) {
+      if (a.closest("footer,.expert,#ve-vcet .zalo")) return; // giữ thông tin chung của Trung tâm ở chân trang, thẻ chuyên gia
+      if (/^tel:/.test(a.getAttribute("href"))) a.setAttribute("href", "tel:" + sdt); else a.setAttribute("href", "https://zalo.me/" + zalo);
+      var lbl = a.getAttribute("aria-label"); if (lbl) a.setAttribute("aria-label", lbl.replace(/0989 465 017/g, fmt(a.href.indexOf("tel:") === 0 ? sdt : zalo)));
+      var w = document.createTreeWalker(a, NodeFilter.SHOW_TEXT), n;
+      while ((n = w.nextNode())) n.nodeValue = n.nodeValue.replace(/0989 465 017/g, fmt(/^tel:/.test(a.getAttribute("href")) ? sdt : zalo)).replace(/cho thầy nhé/g, "cho thầy/cô nhé");
+    });
+    // Chatbox: dòng "Gặp Thầy Bình"
+    [].forEach.call(document.querySelectorAll("#tl .hot span"), function (s) { s.innerHTML = s.innerHTML.replace("Gặp Thầy Bình", "Gặp thầy/cô " + esc(ten)); });
+    // Thẻ cán bộ ngay dưới đầu trang
+    var bar = el("div", { class: "cb-bar", role: "region", "aria-label": "Thầy/cô tư vấn cho em" },
+      '<div class="in"><div class="cb-who"><span class="cb-av" aria-hidden="true">' + esc(ten.trim().split(/\s+/).pop().charAt(0)) + '</span><span><small>Thầy/cô tư vấn cho em</small><b>' + esc(ten) + '</b> <small style="display:inline">· ' + esc(CB.donvi) + '</small></span></div>' +
+      '<div class="cb-act"><a class="cb-call" href="tel:' + sdt + '">' + I_CALL + 'Gọi<span class="cb-n"> ' + fmt(sdt) + '</span></a><a class="cb-zalo" href="https://zalo.me/' + zalo + '" target="_blank" rel="noopener">' + I_CHAT + 'Zalo</a><a class="cb-mess" href="' + esc(ml) + '" target="_blank" rel="noopener">' + I_CHAT + 'Messenger</a></div></div>');
+    var hd = document.querySelector("header");
+    if (hd && hd.parentNode) hd.parentNode.insertBefore(bar, hd.nextSibling); else document.body.insertBefore(bar, document.body.firstChild);
+    [].forEach.call(bar.querySelectorAll("a"), function (a) { a.addEventListener("click", function () { track("can-bo-" + a.className.replace("cb-", "")); }); });
+    themMessenger(ml, "Nhắn Messenger");
+    // Dòng thông báo dưới form đăng ký
+    [].forEach.call(document.querySelectorAll("form"), function (f) {
+      if (!f.querySelector('input[type="tel"],input[id$="phone"],input[autocomplete="tel"]') || f.querySelector(".cb-note") || f.id === "tl-form") return;
+      var p = el("p", { class: "cb-note" }, "Thông tin đăng ký được chuyển cho thầy/cô <b>" + esc(ten) + "</b> để tư vấn cho em.");
+      var cn = f.querySelector(".cnote"), b = f.querySelector('[type="submit"]');
+      if (cn) cn.parentNode.insertBefore(p, cn.nextSibling); else if (b) b.parentNode.insertBefore(p, b); else f.appendChild(p);
+    });
+    track("mo-link-can-bo");
+  }
+
+  function batDau() {
+    if (!maList.length) { apDung(); return; }
+    var m = maList[0], k = "vcet-cbx-" + m, c = null;
+    try { c = JSON.parse(sessionStorage.getItem(k) || "null"); } catch (e) {}
+    if (c) { CB = c.ok ? c : null; apDung(); return; }
+    var ctl = window.AbortController ? new AbortController() : null, to = setTimeout(function () { ctl && ctl.abort(); }, 8000);
+    of.call(window, API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "cb-xem", gt: m }), signal: ctl && ctl.signal })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        clearTimeout(to);
+        if (!j || !j.ok) { // mã sai hoặc cán bộ đã khóa: bỏ mã này, thử mã kế tiếp
+          ds = ds.filter(function (x) { return x.m !== m; }); maList = ds.map(function (x) { return x.m; });
+          try { localStorage.setItem(KEY, JSON.stringify(ds)); } catch (e) {}
+          return batDau();
+        }
+        try { sessionStorage.setItem(k, JSON.stringify(j)); } catch (e) {} CB = j; apDung();
+      })
+      .catch(function () { apDung(); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", batDau); else batDau();
+})();
