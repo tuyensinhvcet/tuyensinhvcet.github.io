@@ -37,7 +37,7 @@
 
   function fmt(p) { return String(p).replace(/^(\d{4})(\d{3})(\d{3})$/, "$1 $2 $3"); }
   function messLink(fb) {
-    if (!fb) return FANPAGE;
+    if (!fb) return "";
     var m = String(fb).match(/facebook\.com\/(?:profile\.php\?id=(\d+)|([A-Za-z0-9.]+))/i);
     if (m && (m[1] || (m[2] && !/^(share|groups|pages|people)$/i.test(m[2])))) return "https://m.me/" + (m[1] || m[2]);
     return fb;
@@ -52,7 +52,7 @@
     ".cb-act a{display:inline-flex;align-items:center;gap:6px;border-radius:10px;padding:9px 13px;font-weight:700;font-size:14px;text-decoration:none;min-height:40px}" +
     ".cb-call{background:#E6EEFB;color:#274081}.cb-zalo{background:#E3F1FF;color:#0052CC}.cb-mess{background:#EEE8FF;color:#5B2BD6}" +
     ".cb-note{font-size:12.5px;color:#4A5468;margin:8px 0 0;line-height:1.5}.cb-note b{color:#1C2233}" +
-    "@media(max-width:640px){.cb-act{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.cb-act a{justify-content:center;padding:9px 6px}.cb-n{display:none}}" +
+    "@media(max-width:640px){.cb-act{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.cb-act a{justify-content:center;padding:9px 6px}.cb-n{display:none}.cb-2 .cb-act{grid-template-columns:repeat(2,minmax(0,1fr))}}" +
     "a.cb-mess-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#EEE8FF;color:#5B2BD6;border-radius:12px;padding:10px 14px;font-weight:700;text-decoration:none}";
   var ICON = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">';
   var I_CALL = ICON + '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>';
@@ -72,6 +72,8 @@
     document.head.appendChild(el("style", {}, css));
     if (!CB) { themMessenger(FANPAGE, "Nhắn Messenger"); return; }
     var sdt = CB.sdt, zalo = CB.zalo || CB.sdt, ml = messLink(CB.fb), ten = CB.ten;
+    // Messenger: chỉ hiện khi cán bộ có Facebook riêng; link của Thầy Bình (số chung) mới dùng Fanpage (16/12/2026)
+    if (!ml && sdt === SO) ml = FANPAGE;
     // Đổi mọi nút Gọi/Zalo sang cán bộ
     [].forEach.call(document.querySelectorAll('a[href^="tel:' + SO + '"],a[href*="zalo.me/' + SO + '"]'), function (a) {
       if (/^tel:/.test(a.getAttribute("href"))) a.setAttribute("href", "tel:" + sdt); else a.setAttribute("href", "https://zalo.me/" + zalo);
@@ -113,11 +115,12 @@
     // Thẻ cán bộ ngay dưới đầu trang
     var bar = el("div", { class: "cb-bar", role: "region", "aria-label": "Thầy/cô tư vấn cho em" },
       '<div class="in"><div class="cb-who"><span class="cb-av" aria-hidden="true">' + esc(ten.trim().split(/\s+/).pop().charAt(0)) + '</span><span><small>Thầy/cô tư vấn cho em</small><b>' + esc(ten) + '</b> <small style="display:inline">· ' + esc(CB.donvi) + '</small></span></div>' +
-      '<div class="cb-act"><a class="cb-call" href="tel:' + sdt + '">' + I_CALL + 'Gọi<span class="cb-n"> ' + fmt(sdt) + '</span></a><a class="cb-zalo" href="https://zalo.me/' + zalo + '" target="_blank" rel="noopener">' + I_CHAT + 'Zalo</a><a class="cb-mess" href="' + esc(ml) + '" target="_blank" rel="noopener">' + I_CHAT + 'Messenger</a></div></div>');
+      '<div class="cb-act"><a class="cb-call" href="tel:' + sdt + '">' + I_CALL + 'Gọi<span class="cb-n"> ' + fmt(sdt) + '</span></a><a class="cb-zalo" href="https://zalo.me/' + zalo + '" target="_blank" rel="noopener">' + I_CHAT + 'Zalo</a>' + (ml ? '<a class="cb-mess" href="' + esc(ml) + '" target="_blank" rel="noopener">' + I_CHAT + 'Messenger</a>' : '') + '</div></div>');
+    if (!ml) bar.classList.add("cb-2");
     var hd = document.querySelector("header");
     if (hd && hd.parentNode) hd.parentNode.insertBefore(bar, hd.nextSibling); else document.body.insertBefore(bar, document.body.firstChild);
     [].forEach.call(bar.querySelectorAll("a"), function (a) { a.addEventListener("click", function () { track("can-bo-" + a.className.replace("cb-", "")); }); });
-    themMessenger(ml, "Nhắn Messenger");
+    if (ml) themMessenger(ml, "Nhắn Messenger");
     // Dòng thông báo dưới form đăng ký
     [].forEach.call(document.querySelectorAll("form"), function (f) {
       if (!f.querySelector('input[type="tel"],input[id$="phone"],input[autocomplete="tel"]') || f.querySelector(".cb-note") || f.id === "tl-form") return;
