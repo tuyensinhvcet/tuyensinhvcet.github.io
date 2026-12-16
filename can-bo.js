@@ -27,7 +27,7 @@
         var d = JSON.parse(o.body);
         if (!d.action && d.phone) { d.gt = maList; d.page = location.pathname + location.search; o = Object.assign({}, o, { body: JSON.stringify(d) }); }
         else if (d.action === "chat" && CB && d.msgs && d.msgs[0] && d.msgs[0].role === "user") {
-          d.msgs[0].content = "[Học sinh mở web từ link của thầy/cô " + CB.ten + " (" + CB.donvi + "), SĐT/Zalo " + fmt(CB.sdt) + ". Khi mời liên hệ tư vấn riêng, mời liên hệ thầy/cô này.] " + d.msgs[0].content;
+          d.msgs[0].content = "[QUAN TRỌNG – người tư vấn của em là thầy/cô " + CB.ten + " (" + CB.donvi + "), SĐT/Zalo " + fmt(CB.zalo || CB.sdt) + ". Trong mọi câu trả lời KHÔNG nhắc Thầy Phan Thanh Bình, Thầy Bình hay số 0989 465 017; mọi chỗ mời gọi, nhắn Zalo, hỏi thêm, để lại số điện thoại đều là thầy/cô " + CB.ten + ".] " + d.msgs[0].content;
           o = Object.assign({}, o, { body: JSON.stringify(d) });
         }
       }
@@ -72,14 +72,42 @@
     document.head.appendChild(el("style", {}, css));
     if (!CB) { themMessenger(FANPAGE, "Nhắn Messenger"); return; }
     var sdt = CB.sdt, zalo = CB.zalo || CB.sdt, ml = messLink(CB.fb), ten = CB.ten;
-    // Đổi nút Gọi/Zalo sang cán bộ (giữ nguyên thẻ chuyên gia của Thầy Bình ở trang chủ)
+    // Đổi mọi nút Gọi/Zalo sang cán bộ
     [].forEach.call(document.querySelectorAll('a[href^="tel:' + SO + '"],a[href*="zalo.me/' + SO + '"]'), function (a) {
-      if (a.closest("footer,.expert,#ve-vcet .zalo")) return; // giữ thông tin chung của Trung tâm ở chân trang, thẻ chuyên gia
       if (/^tel:/.test(a.getAttribute("href"))) a.setAttribute("href", "tel:" + sdt); else a.setAttribute("href", "https://zalo.me/" + zalo);
-      var lbl = a.getAttribute("aria-label"); if (lbl) a.setAttribute("aria-label", lbl.replace(/0989 465 017/g, fmt(a.href.indexOf("tel:") === 0 ? sdt : zalo)));
-      var w = document.createTreeWalker(a, NodeFilter.SHOW_TEXT), n;
-      while ((n = w.nextNode())) n.nodeValue = n.nodeValue.replace(/0989 465 017/g, fmt(/^tel:/.test(a.getAttribute("href")) ? sdt : zalo)).replace(/cho thầy nhé/g, "cho thầy/cô nhé");
     });
+    // Ẩn thẻ chuyên gia của Thầy Bình; thay mọi chữ "Thầy Bình", "0989 465 017" (kể cả chữ hiện sau, như lời chatbox, thông báo gửi form)
+    if (sdt !== SO) {
+      [].forEach.call(document.querySelectorAll(".expert"), function (e) { e.hidden = true; e.style.display = "none"; });
+      var T = "Thầy/cô " + ten, P = fmt(sdt), Z = fmt(zalo);
+      var thayChu = function (v) {
+        return v.replace(/Thầy Phan Thanh Bình\s*\(Phó Giám đốc[^)]*\)/g, T)
+          .replace(/Thầy Phan Thanh Bình\s*[–,-]\s*Phó Giám đốc Trung tâm(?: Tuyển sinh và Hợp tác doanh nghiệp)?/g, T)
+          .replace(/[Tt]hầy Phan Thanh Bình/g, T).replace(/[Tt]hầy Bình/g, T)
+          .replace(/Zalo(\s*[/:]?\s*(?:Điện thoại)?:?\s*)0989[ .]?465[ .]?017/g, "Zalo$1" + Z)
+          .replace(/0989[ .]?465[ .]?017/g, P).replace(/cho thầy nhé/g, "cho thầy/cô nhé");
+      };
+      var lam = function (root) {
+        if (!root || (root.closest && root.closest(".cb-bar,script,style"))) return;
+        if (root.nodeType === 3) { var v = root.nodeValue; if (/Bình|0989/.test(v)) { var w0 = thayChu(v); if (w0 !== v) root.nodeValue = w0; } return; }
+        if (root.nodeType !== 1) return;
+        var tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: function (n) { var p = n.parentNode; return p && /^(SCRIPT|STYLE|NOSCRIPT)$/.test(p.nodeName) || (p.closest && p.closest(".cb-bar")) ? 2 : 1; } }), n, L = [];
+        while ((n = tw.nextNode())) if (/Bình|0989/.test(n.nodeValue)) L.push(n);
+        L.forEach(function (x) { var w1 = thayChu(x.nodeValue); if (w1 !== x.nodeValue) x.nodeValue = w1; });
+        [].forEach.call(root.querySelectorAll ? root.querySelectorAll("[aria-label],[alt],[title],[placeholder]") : [], function (e) {
+          ["aria-label", "alt", "title", "placeholder"].forEach(function (k) { var v = e.getAttribute(k); if (v && /Bình|0989/.test(v)) e.setAttribute(k, thayChu(v)); });
+        });
+      };
+      lam(document.body);
+      try {
+        new MutationObserver(function (ms) {
+          ms.forEach(function (m) {
+            if (m.type === "characterData") lam(m.target);
+            else [].forEach.call(m.addedNodes, function (x) { lam(x.nodeType === 3 ? x : x); });
+          });
+        }).observe(document.body, { childList: true, subtree: true, characterData: true });
+      } catch (e) {}
+    }
     // Chatbox: dòng "Gặp Thầy Bình"
     [].forEach.call(document.querySelectorAll("#tl .hot span"), function (s) { s.innerHTML = s.innerHTML.replace("Gặp Thầy Bình", "Gặp thầy/cô " + esc(ten)); });
     // Thẻ cán bộ ngay dưới đầu trang
