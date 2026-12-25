@@ -53,12 +53,30 @@
     ".cb-call{background:#E6EEFB;color:#274081}.cb-zalo{background:#E3F1FF;color:#0052CC}.cb-mess{background:#EEE8FF;color:#5B2BD6}" +
     ".cb-note{font-size:12.5px;color:#4A5468;margin:8px 0 0;line-height:1.5}.cb-note b{color:#1C2233}" +
     "@media(max-width:640px){.cb-act{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.cb-act a{justify-content:center;padding:9px 6px}.cb-n{display:none}.cb-2 .cb-act{grid-template-columns:repeat(2,minmax(0,1fr))}}" +
-    "a.cb-mess-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#EEE8FF;color:#5B2BD6;border-radius:12px;padding:10px 14px;font-weight:700;text-decoration:none}";
+    "a.cb-mess-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#EEE8FF;color:#5B2BD6;border-radius:12px;padding:10px 14px;font-weight:700;text-decoration:none}" +
+    ".fab-mess{position:fixed;left:calc(16px + env(safe-area-inset-left,0px));bottom:calc(198px + env(safe-area-inset-bottom,0px));z-index:44;width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#00B2FF,#7B2BFF 60%,#FF4F8B);display:grid;place-items:center;box-shadow:0 8px 22px rgba(90,40,200,.35);transition:opacity .2s,transform .2s}" +
+    "@media(max-width:520px){.fab-mess{left:auto;right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(202px + env(safe-area-inset-bottom,0px))}}" +
+    ".fab-mess.fab-an,.quiz-on .fab-mess{opacity:0!important;pointer-events:none!important;transform:scale(.6)!important}";
   var ICON = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">';
   var I_CALL = ICON + '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>';
   var I_CHAT = ICON + '<path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.8-.9L3 21l1.9-5.2A8.4 8.4 0 1 1 21 11.5z"/></svg>';
 
+  function nutNoiMessenger(link) {
+    // Nút Messenger nổi trên điện thoại, xếp trên nút Gọi; ẩn/hiện theo nút Gọi (25/12/2026)
+    if (document.querySelector(".fab-mess")) return;
+    var call = document.querySelector(".fab-call");
+    if (!call) return;
+    var a = el("a", { class: "fab-mess", href: link, target: "_blank", rel: "noopener", "aria-label": "Nhắn Messenger tư vấn" },
+      '<svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="#fff"><path d="M12 2C6.4 2 2 6.1 2 11.6c0 2.9 1.2 5.4 3.1 7.1v3.3l3-1.7c1.2.3 2.5.5 3.9.5 5.6 0 10-4.1 10-9.6S17.6 2 12 2zm1 12.9-2.5-2.7-5 2.7 5.5-5.8 2.6 2.7 4.9-2.7-5.5 5.8z"/></svg>');
+    a.addEventListener("click", function () { track("messenger-noi"); });
+    var dong = function () { a.classList.toggle("fab-an", call.classList.contains("fab-an")); };
+    dong();
+    try { new MutationObserver(dong).observe(call, { attributes: true, attributeFilter: ["class"] }); } catch (e) {}
+    call.parentNode.insertBefore(a, call.nextSibling);
+  }
+
   function themMessenger(link, nhan) {
+    nutNoiMessenger(link);
     // Messenger cạnh mọi nút Zalo trong menu và form (không thêm ở nút nổi để tránh chật màn hình)
     [].forEach.call(document.querySelectorAll(".mm-ct,.lbtns,.rf-btns,form .zl-row"), function (box) {
       if (box.querySelector(".cb-mess-btn")) return;
